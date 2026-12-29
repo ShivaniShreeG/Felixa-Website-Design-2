@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+.ab{position:relative;overflow:hidden;display:grid;align-items:center;min-height:max(640px,90vh);padding:100px 5vw;background:#fff;color:#000;font-family:"Plus Jakarta Sans",sans-serif}
+.ab *{box-sizing:border-box}
+.ab h2,.ab p,.ab span,.ab a{font-family:"Plus Jakarta Sans",sans-serif}
+.ab-top{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;width:100%;max-width:1360px;margin:0 auto}
+
+/* tag, heading, text */
+.ab p.ab-tag{display:inline-flex;align-items:center;gap:10px;margin:0;padding:8px 18px;border:1px solid #f4821d55;border-radius:30px;
+  background:#f4821d14;color:#b85a05;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.ab p.ab-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#f4821d;animation:ab-pulse 1.8s ease-out infinite}
+.ab h2{margin:20px 0;font-size:clamp(30px,4vw,58px);font-weight:800;line-height:1.15;letter-spacing:-.025em}
+.ab .ab-shine{--c:#222;display:inline-block;padding-bottom:.06em;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(110deg,transparent 42%,#fffc 48%,#fff 50%,#fffc 52%,transparent 58%) no-repeat 100% 0/250% 100%,linear-gradient(var(--c),var(--c));
+  -webkit-background-clip:text;background-clip:text;animation:ab-shine 4s ease-in-out infinite}
+.ab .ab-shine.accent{--c:#f4821d;animation-delay:.3s}
+.ab .ab-text p:not(.ab-tag){max-width:50ch;margin:0;font-size:16px;line-height:1.8;color:#58585b}
+
+/* dark button, gradient opens from the centre */
+.ab a.ab-btn{display:inline-block;margin-top:30px;padding:15px 30px;border-radius:40px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;
+  background:linear-gradient(105deg,#f4821d,#ffcb04) center/0% 100% no-repeat,#242427;
+  transition:background-size .45s cubic-bezier(.6,0,.2,1),color .3s,translate .3s,box-shadow .3s}
+.ab a.ab-btn:hover,.ab a.ab-btn:focus-visible{background-size:101% 100%;color:#222;translate:0 -3px;box-shadow:0 16px 28px -14px #f4821d}
+
+/* 20+ panel */
+.ab-num{text-align:center;padding:48px 20px;border-radius:32px;border:1px solid #f4821d26;
+  background:linear-gradient(145deg,#fff 30%,#fff3e4);box-shadow:0 40px 70px -40px #f4821d80}
+.ab .ab-num b{display:block;font:900 clamp(110px,14vw,210px)/1 "Montserrat",sans-serif;letter-spacing:-.05em;color:transparent;
+  background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text}
+.ab .ab-num span{font-size:12px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:#58585b}
+
+/* flying photos */
+.ab-fly{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ab-fly div{position:absolute;aspect-ratio:4/3;overflow:hidden;border:5px solid #fff;border-radius:18px;opacity:0;
+  background:linear-gradient(135deg,#f4821d,#ffcb04);box-shadow:0 30px 50px -22px #0007}
+.ab-fly img{width:100%;height:100%;object-fit:cover}
+.ab.play .ab-fly div{animation:ab-fly 2.7s calc(var(--i)*.07s) both}
+
+/* content arrives after the photos fade */
+.ab.wait .ab-rise{opacity:0}
+.ab.wait.play .ab-rise{opacity:1;animation:ab-rise .9s calc(2.1s + var(--n)*.14s) cubic-bezier(.2,.8,.2,1) backwards}
+
+@keyframes ab-fly{
+  0%{filter:blur(0);opacity:0;transform:translate(var(--x),var(--y)) rotate(calc(var(--r)*3)) scale(.8);animation-timing-function:cubic-bezier(.16,.85,.3,1)}
+  40%{filter:blur(0);opacity:1;transform:translate(0,0) rotate(var(--r)) scale(1);animation-timing-function:linear}
+  65%{filter:blur(0);opacity:1;transform:translate(0,0) rotate(var(--r)) scale(1.04);animation-timing-function:ease-in}
+  100%{opacity:0;transform:translate(0,0) rotate(0) scale(.7);filter:blur(10px)}
+}
+@keyframes ab-rise{from{opacity:0;translate:0 50px;filter:blur(8px)}}
+@keyframes ab-shine{0%{background-position:100% 0,0 0}55%,100%{background-position:0 0,0 0}}
+@keyframes ab-pulse{0%{box-shadow:0 0 0 0 #f4821d99}100%{box-shadow:0 0 0 8px #f4821d00}}
+
+@media (max-width:860px){
+  .ab{min-height:0;padding:80px 20px}
+  .ab-top{grid-template-columns:1fr;gap:36px}
+  .ab-num{padding:32px 16px}
+  .ab-fly div{width:42%!important;border-width:3px;border-radius:12px}
+  .ab-fly div:nth-child(3n+1){left:3%!important}
+  .ab-fly div:nth-child(3n+2){left:29%!important}
+  .ab-fly div:nth-child(3n){left:55%!important}
+}
+@media (prefers-reduced-motion:reduce){.ab *,.ab *::before{animation:none!important;transition:none!important}.ab-fly{display:none}}

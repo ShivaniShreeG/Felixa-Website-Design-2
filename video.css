@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+.vd{overflow:hidden;padding:100px 3vw;background:#fff;color:#222;font:500 16px/1.6 "Plus Jakarta Sans",sans-serif;text-align:center}
+.vd *{box-sizing:border-box}
+
+/* heading: same style as "Why Felixa" */
+.vd-head{margin:0 0 56px}
+.vd .vd-head h2{margin:0;font-size:clamp(36px,5vw,68px);font-weight:800;line-height:1.15;letter-spacing:-.03em}
+.vd .vd-head p{margin:14px 0 0;color:#58585b;font-size:17px;font-weight:500}
+.vd .vd-shine{--vd-c1:#222;--vd-c2:#222;display:inline-block;padding-bottom:.08em;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(110deg,transparent 40%,#fff 50%,transparent 60%) no-repeat 100% 0/260% 100%,linear-gradient(100deg,var(--vd-c1),var(--vd-c2));
+  -webkit-background-clip:text;background-clip:text;animation:vd-shine 5s ease-in-out infinite}
+.vd .vd-accent{--vd-c1:#f4821d;--vd-c2:#ffb514;animation-delay:.25s}
+@keyframes vd-shine{0%{background-position:100% 0,0 0}55%,100%{background-position:0 0,0 0}}
+
+/* leaf corners, same as the buttons */
+.vd-screen{--p:0;position:relative;width:min(100%,150vh);aspect-ratio:16/9;margin:0 auto;overflow:hidden;border-radius:64px 10px;background:#111113;border:8px solid #fff;outline:1px solid #f4821d66;
+  transform:scale(calc(.8 + var(--p) * .2));box-shadow:0 40px 70px -35px #f4821d99}
+.vd-play,.vd-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0}
+.vd-play{cursor:pointer;background:none}
+.vd-play img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.vd-play::after{content:"";position:absolute;inset:0;background:#11111340;transition:background-color .4s}
+.vd-play:hover img{scale:1.05}
+.vd-play:hover::after{background:#11111366}
+.vd-play:focus-visible{outline:4px solid #ffca06;outline-offset:-8px}
+
+/* spinning "watch the film" circle */
+.vd-orb{--x:0px;--y:0px;position:absolute;z-index:1;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border:1px solid #ffffff59;border-radius:50%;
+  background:#11111366;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);translate:var(--x) var(--y);transition:translate .35s ease-out;pointer-events:none}
+.vd-orb>svg{position:absolute;inset:0;width:100%;height:100%;animation:vd-spin 14s linear infinite}
+.vd-orb text{fill:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;letter-spacing:.1em}
+.vd-orb b{position:absolute;inset:44px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#f4821d,#ffca06);color:#141414;font-size:17px;font-weight:800;transition:scale .35s}
+.vd-play:hover .vd-orb b{scale:1.08}
+.vd-orb b svg{width:42%;height:42%;margin-left:6%;fill:#141414}
+.vd-orb::before{content:"";position:absolute;inset:44px;border:2px solid #ffca06;border-radius:50%;animation:vd-pulse 2s ease-out infinite}
+@keyframes vd-pulse{to{scale:1.6;opacity:0}}
+@keyframes vd-spin{to{rotate:360deg}}
+
+
+/* heading entrance: words rise, subtitle follows */
+.vd .vd-head .vd-shine,.vd .vd-head p{transition:translate .9s cubic-bezier(.2,.7,.2,1),opacity .9s,filter .9s}
+.vd .vd-head .vd-shine:last-child{transition-delay:.15s}
+.vd .vd-head p{transition-delay:.4s}
+.vd .vd-head.wait:not(.in) :is(.vd-shine,p){opacity:0;translate:0 44px;filter:blur(10px)}
+
+/* film drifts gently, shine passes over it */
+.vd-play::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#ffffff38 50%,transparent 58%) no-repeat 100% 0/260% 100%;animation:vd-sweep 6s ease-in-out infinite}
+.vd-play>img{animation:vd-zoom 16s ease-in-out infinite alternate}
+@keyframes vd-sweep{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+@keyframes vd-zoom{to{transform:scale(1.07)}}
+
+@media (max-width:700px){
+  .vd{padding:64px 14px}
+  .vd-head{margin-bottom:32px}
+  .vd .vd-head p{font-size:14px}
+  .vd-screen{border-radius:32px 6px}
+  .vd-orb{width:120px;height:120px;margin:-60px 0 0 -60px}
+  .vd-orb b,.vd-orb::before{inset:28px}
+}
+@media (prefers-reduced-motion:reduce){.vd *,.vd *::before,.vd *::after{animation:none!important;transition:none!important}
+.vd .vd-shine{color:var(--vd-c1);-webkit-text-fill-color:var(--vd-c1);background:none}}

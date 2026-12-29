@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;800&display=swap');
+
+.tm{position:relative;overflow:hidden;background:#fff;color:#000;padding-top:110px;font:400 16px/1.7 'Plus Jakarta Sans',sans-serif}
+.tm *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif}
+
+.tm .tm-head{max-width:1200px;margin:0 auto 72px;padding:0 5vw;text-align:center}
+.tm .tm-head h2{font-size:clamp(36px,5.4vw,76px);font-weight:800;line-height:1.04;letter-spacing:-.04em;max-width:14ch;margin:0 auto 18px}
+.tm .tm-head em{font-style:normal;background:linear-gradient(105deg,#F4821D,#FFCA06);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tm .tm-head p{color:#58585B;max-width:46ch;margin:0 auto}
+
+.tm .tm-slides img{display:block;width:100%;height:auto}
+
+@media(max-width:860px){
+.tm{padding-top:76px}
+.tm .tm-head{margin-bottom:44px;padding:0 6vw}
+}
+.tm .tm-head h2 { font-size: clamp(26px, 3vw, 44px); max-width: 20ch; }

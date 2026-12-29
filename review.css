@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+.rv{overflow:hidden;background:#fff;color:#222;padding:100px 4vw;font:400 16px/1.7 "Plus Jakarta Sans",sans-serif}
+.rv *{box-sizing:border-box;font-family:"Plus Jakarta Sans",sans-serif}
+.rv header{text-align:center;margin-bottom:48px}
+.rv header p{margin:0 0 12px;color:#F4821D;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.rv header h2{margin:0;font-size:clamp(30px,3.8vw,52px);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#222}
+.rv .rv-shine{--rv-c:#222;display:inline-block;padding-bottom:.08em;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(110deg,transparent 40%,#fff 50%,transparent 60%) no-repeat 100% 0/260% 100%,linear-gradient(var(--rv-c),var(--rv-c));-webkit-background-clip:text;background-clip:text;animation:rv-shine 3.5s ease-in-out infinite}
+.rv .rv-accent{--rv-c:#F4821D;animation-delay:.25s}
+@keyframes rv-shine{0%{background-position:100% 0,0 0}60%,100%{background-position:0 0,0 0}}
+.rv-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;max-width:1360px;margin:0 auto}
+.rv-video{display:flex;flex-direction:column}
+.rv-screen{position:relative;flex:1;min-height:0;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:#58585B}
+.rv-screen button,.rv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0}
+.rv-screen button{cursor:pointer;background:none}
+.rv-screen img{width:100%;height:100%;object-fit:cover;transition:scale .8s}
+.rv-screen button:hover img{scale:1.04}
+.rv-screen i{position:absolute;left:24px;bottom:24px;width:64px;height:64px;border-radius:50%;background:#F4821D;transition:scale .3s}
+.rv-screen i::after{content:"";position:absolute;left:25px;top:21px;border-left:18px solid #fff;border-block:11px solid transparent}
+.rv-screen button:hover i{scale:1.1}
+.rv-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;font-size:14px;color:#58585B}
+.rv-cap b{font-weight:600}
+.rv-cap div{display:flex;gap:6px}
+.rv-cap button{width:32px;height:32px;border:1px solid #58585b44;border-radius:50%;background:#fff;cursor:pointer}
+.rv-cap button[aria-pressed="true"]{background:#F4821D;border-color:#F4821D;color:#fff}
+.rv-side{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;border-radius:18px;border:1px solid #fff;background:linear-gradient(150deg,#ffffffcc,#ffffff66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 24px 50px -28px #58585b80,inset 0 0 0 1px #f4821d33}
+.rv-google{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.rv-logo{width:150px;height:auto}
+.rv .rv-score{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px;color:#222;text-decoration:none}
+.rv-score strong{font-size:clamp(56px,5.5vw,80px);font-weight:800;line-height:1.05}
+.rv-stars{display:block;color:#FFB800;font-size:22px;letter-spacing:4px;line-height:1.3}
+.rv-score small{font-size:14px;color:#58585B}
+.rv .rv-ask{align-self:stretch;margin:24px 0 0;padding-top:22px;border-top:1px solid #58585b26;font-weight:600}
+.rv .rv-ask a{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:12px 24px;border-radius:40px;background:linear-gradient(105deg,#F4821D,#FFCB04);color:#222;font-weight:700;text-decoration:none}
+.rv-flow{overflow:hidden;margin:32px -4vw 0;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.rv-move{display:flex;width:max-content;animation:rv-drift 70s linear infinite}
+.rv-flow:hover .rv-move,.rv-flow:focus-within .rv-move,.rv-flow:active .rv-move{animation-play-state:paused}
+.rv-set{display:flex;gap:14px;padding-right:14px}
+.rv-set article{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:360px;max-width:80vw;padding:26px;border-radius:18px;background:#f6f6f6;border-bottom:5px solid #F4821D}
+.rv-set p{margin:0;font-size:16px;font-weight:500;line-height:1.65}
+.rv .rv-set a{color:#a85207;font-size:14px;font-weight:700}
+.rv-set footer{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:10px}
+.rv-set footer>span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F4821D;color:#fff;font-weight:700}
+.rv-set footer b{display:block;line-height:1.3}
+.rv-set footer small{display:block;font-size:13px;color:#58585B}
+@keyframes rv-drift{to{translate:-50% 0}}
+.rv-fx{transition:opacity .8s,transform .8s}
+.rv-fx.rv-wait{opacity:0;transform:translateY(24px)}
+@media(max-width:900px){
+ .rv{padding:70px 16px}
+ .rv-grid{grid-template-columns:minmax(0,1fr)}
+ .rv-screen{flex:none}
+ .rv-screen i{left:14px;bottom:14px;width:52px;height:52px}
+ .rv-screen i::after{left:20px;top:16px;border-left-width:15px;border-block-width:10px}
+ .rv-flow{margin-inline:-16px}
+ .rv-set article{width:290px;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){.rv *{transition:none!important;animation:none!important}.rv-flow{overflow-x:auto}.rv-set[aria-hidden],.rv-dup{display:none!important}}
+@media(prefers-reduced-motion:reduce){.rv .rv-shine{animation:none}}
+
+/* compact rating: no box */
+.rv-grid{grid-template-columns:minmax(0,1fr) 280px;gap:40px;max-width:1080px;align-items:center}
+.rv-side{padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.rv-logo{width:104px}
+.rv-google{font-size:24px}
+.rv .rv-score{gap:2px;margin-top:4px}
+.rv-score strong{padding:0 4px;font-size:68px;line-height:1.15;background:linear-gradient(105deg,#F4821D,#FFCB04);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rv-stars{font-size:18px}
+.rv-score small{font-size:13px}
+.rv .rv-ask{margin-top:14px;padding-top:14px;font-size:14px}
+.rv .rv-ask a{margin-top:8px;padding:9px 18px;font-size:13px}
+@media(max-width:900px){.rv-grid{grid-template-columns:minmax(0,1fr);gap:24px}}

@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
+.rx{--o:#F4821D;--y:#FFCB04;--g:#58585B;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--g);font-family:"Plus Jakarta Sans",sans-serif;color:#fff}
+.rx *{box-sizing:border-box}
+.rx-stage,.rx-slide,.rx-shade{position:absolute;inset:0}
+.rx-col{position:absolute;top:0;bottom:0;overflow:hidden;animation:rx-rise 1.1s calc(var(--i)*.13s) cubic-bezier(.7,0,.2,1) both}
+.rx-pic{position:absolute;top:0;bottom:0;animation:rx-counter 1.1s calc(var(--i)*.13s) cubic-bezier(.7,0,.2,1) both}
+.rx-pic img{display:block;width:100%;height:100%;object-fit:cover;animation:rx-pan 9s ease-out both}
+.rx-col i{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(var(--o),var(--y));animation:rx-peel .8s calc(.45s + var(--i)*.13s) cubic-bezier(.7,0,.2,1) both}
+.rx-shade{background:linear-gradient(90deg,#0009,#0002 45%,#0000 65%),linear-gradient(#0004,#0000 20%,#0000 65%,#0008)}
+.rx-text{position:absolute;left:6vw;right:6vw;bottom:24vh}
+.rx-text p{display:inline-block;margin:0 0 14px;padding:6px 16px;border-radius:30px;background:var(--o);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.rx .rx-text h1{margin:0 0 26px;font:800 clamp(40px,7.4vw,112px)/1 "Plus Jakarta Sans",sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#fff;max-width:11em}
+.rx h1 span{display:inline-block}
+.rx-text.in p{animation:rx-left .8s .7s both}
+.rx-text.in h1 span{animation:rx-left .9s calc(.85s + var(--w)*.15s) cubic-bezier(.2,.9,.2,1) both}
+.rx-text.in .rx-acts{animation:rx-up .8s 1.35s both}
+.rx-acts{display:flex;flex-wrap:wrap;gap:12px}
+.rx .rx-btn{padding:15px 26px;border-radius:40px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:translate .3s,box-shadow .3s}
+.rx .rx-go{background:linear-gradient(105deg,var(--o),var(--y));color:#222}
+.rx .rx-wa{border:1.5px solid #fff;color:#fff}
+.rx .rx-btn:hover{translate:0 -3px;box-shadow:0 14px 26px -12px var(--o)}
+.rx-nav{position:absolute;right:3vw;bottom:4vh;display:flex;gap:12px}
+.rx .rx-nav button{position:relative;display:flex;align-items:center;gap:12px;width:250px;padding:8px 8px 12px;border:0;border-radius:14px;background:#fff;color:var(--g);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:translate .5s;animation:rx-up .8s 1.6s backwards}
+.rx .rx-nav button.on{translate:0 -10px}
+.rx-nav img{width:64px;height:52px;border-radius:8px;object-fit:cover;background:var(--y)}
+.rx-nav b,.rx-nav small{display:block}
+.rx-nav b{font-size:13px}.rx-nav small{font-size:11px}
+.rx-nav u{position:absolute;left:0;bottom:0;width:100%;height:5px;background:linear-gradient(90deg,var(--o),var(--y));transform:scaleX(0);transform-origin:left}
+.rx-nav .on u{animation:rx-bar var(--hold) linear forwards}
+@keyframes rx-rise{from{transform:translateY(101%)}to{transform:none}}
+@keyframes rx-counter{from{transform:translateY(-55%)}to{transform:none}}
+@keyframes rx-peel{to{transform:translateY(-101%)}}
+@keyframes rx-pan{from{transform:scale(1.16) translateX(-3%)}to{transform:scale(1.04) translateX(1.5%)}}
+@keyframes rx-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes rx-up{from{opacity:0;transform:translateY(50px)}}
+@keyframes rx-bar{to{transform:scaleX(1)}}
+@media (max-width:700px){
+ .rx-text{left:20px;right:20px;bottom:150px}
+ .rx-nav{left:12px;right:12px;bottom:14px;gap:8px}
+ .rx .rx-nav button{flex:1;width:auto;gap:8px}
+ .rx-nav img{width:40px;height:40px}
+ .rx-nav b{font-size:11px}.rx-nav small{display:none}
+ .rx .rx-btn{padding:12px 16px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){.rx *{animation:none!important}.rx-col i{display:none}}
+/* ===== paste at the very BOTTOM of your banner CSS ===== */
+
+/* orange glass place tag with pulsing dot */
+.rx .rx-text p{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid #ffffff73;
+  background:linear-gradient(135deg,#f4821dcc,#f4821d73);box-shadow:inset 0 1px 0 #ffffff66,0 10px 24px -12px #000a;
+  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
+.rx .rx-text p::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:rx-pulse 1.8s ease-out infinite}
+
+/* heading: slides in word by word, then a golden gloss sweeps across */
+.rx .rx-text h1{filter:drop-shadow(0 4px 18px #0007)}
+.rx .rx-text.in h1 span{padding-bottom:.06em;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(110deg,transparent 42%,#FFCB04 50%,transparent 58%) no-repeat 100% 0/250% 100%,linear-gradient(#fff,#fff);
+  -webkit-background-clip:text;background-clip:text;
+  animation:rx-left .9s calc(.85s + var(--w)*.15s) cubic-bezier(.2,.9,.2,1) both,
+            rx-gloss 3.6s calc(1.9s + var(--w)*.2s) ease-in-out infinite}
+
+/* pill buttons: colour opens out from the centre */
+.rx .rx-acts .rx-btn{border:0;color:#fff;
+  background:linear-gradient(105deg,#F4821D,#FFCB04) center/0% 100% no-repeat,#242427;
+  transition:background-size .45s cubic-bezier(.6,0,.2,1),color .3s,translate .3s,box-shadow .3s}
+.rx .rx-acts .rx-btn:hover,.rx .rx-acts .rx-btn:focus-visible{background-size:101% 100%;color:#222}
+/* second button is the opposite */
+.rx .rx-acts .rx-wa{background:linear-gradient(#242427,#242427) center/0% 100% no-repeat,linear-gradient(105deg,#F4821D,#FFCB04);color:#222}
+.rx .rx-acts .rx-wa:hover,.rx .rx-acts .rx-wa:focus-visible{color:#fff}
+
+/* glass project cards */
+.rx .rx-nav button{border:1px solid #ffffff59;background:#14141659;color:#fff;
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);transition:translate .5s,background .4s,color .4s,box-shadow .4s}
+.rx .rx-nav button:hover{translate:0 -6px}
+.rx .rx-nav button.on{translate:0 -12px;background:#ffffffe6;color:#242427;box-shadow:0 22px 34px -18px #000c}
+.rx .rx-nav img{transition:scale .5s,rotate .5s}
+.rx .rx-nav button:hover img,.rx .rx-nav button.on img{scale:1.1;rotate:-3deg}
+
+/* light sweep over each new photo */
+.rx-slide::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ffffff40,transparent);translate:-150% 0;animation:rx-sweep 1.6s 1.7s ease-in-out}
+.rx-slide{overflow:hidden}
+
+@keyframes rx-gloss{0%{background-position:100% 0,0 0}55%,100%{background-position:0 0,0 0}}
+@keyframes rx-pulse{0%{box-shadow:0 0 0 0 #fffc}100%{box-shadow:0 0 0 8px #fff0}}
+@keyframes rx-sweep{to{translate:450% 0}}
+@media (prefers-reduced-motion:reduce){
+  .rx .rx-text p::before,.rx-slide::after{animation:none!important}
+  .rx .rx-text.in h1 span{color:#fff;-webkit-text-fill-color:#fff;background:none}
+}
+/* smaller text on a glass panel */
+.rx .rx-text{right:auto;max-width:min(620px,calc(100% - 12vw));padding:24px 28px;border:1px solid #ffffff40;border-radius:22px;
+  background:linear-gradient(135deg,#ffffff29,#ffffff0d 55%),#14141640;box-shadow:inset 0 1px 0 #ffffff59,0 24px 50px -24px #000b;
+  -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+.rx .rx-text p{margin-bottom:12px;padding:6px 14px;font-size:11px}
+.rx .rx-text h1{margin-bottom:18px;font-size:clamp(30px,4.2vw,62px);line-height:1.1}
+.rx .rx-acts{gap:10px}
+.rx .rx-acts .rx-btn{padding:12px 20px;font-size:11px}
+
+@media (max-width:700px){
+  .rx .rx-text{left:12px;right:auto;max-width:calc(100% - 24px);padding:16px;border-radius:18px}
+  .rx .rx-text h1{font-size:30px;margin-bottom:14px}
+  .rx .rx-acts .rx-btn{padding:11px 14px;font-size:10px}
+}
+/* text panel at the bottom */
+.rx .rx-text{left:3vw;bottom:4vh}
+
+/* narrower screens: sit just above the project cards so they don't overlap */
+@media (max-width:1300px){ .rx .rx-text{bottom:calc(4vh + 100px)} }
+@media (max-width:700px){ .rx .rx-text{left:12px;bottom:90px} }
+.rx .rx-text h1{font-size:clamp(26px,2.8vw,42px)}
+@media (max-width:700px){ .rx .rx-text h1{font-size:24px} }

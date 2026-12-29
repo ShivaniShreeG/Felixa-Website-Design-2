@@ -1,0 +1,442 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+.pj {
+  padding: 72px 5vw;
+  background: #fff;
+  color: #242427;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.pj * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.pj [hidden] {
+  display: none !important;
+}
+.pj-head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.pj-head p {
+  margin: 0 0 22px;
+  color: #58585b;
+  font-size: 15px;
+}
+.pj h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3.2vw, 42px);
+  font-weight: 800;
+  text-wrap: balance;
+}
+.pj-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #0000001a;
+  border-radius: 40px;
+}
+.pj-tabs button {
+  padding: 8px 14px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 30px;
+  background: none;
+  color: #58585b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pj-tabs button[aria-pressed="true"] {
+  background: #242427;
+  color: #fff;
+}
+.pj-tabs i {
+  font-style: normal;
+  opacity: 0.6;
+}
+.pj-note {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.pj-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px 24px;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+}
+.pj-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - 48px) / 3);
+  overflow: hidden;
+  scroll-margin-top: 80px;
+  border: 1px solid #0000000f;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 26px -14px #0005;
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+  animation: pj-in 0.7s ease-in-out var(--d) backwards;
+}
+@keyframes pj-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+.pj-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 36px -18px #0006;
+}
+.pj-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffca06, #f4821d);
+}
+/* shows when a project has no photo yet */
+.pj-img em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  font-style: normal;
+  font-size: 22px;
+  font-weight: 800;
+  color: #000;
+}
+.pj-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease-in-out;
+}
+.pj-card:hover img {
+  transform: scale(1.08);
+}
+.pj-img span {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  padding: 5px 14px;
+  border-radius: 0 20px 20px 0;
+  background: #f4821d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000;
+}
+.pj-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+.pj h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.pj a {
+  color: inherit;
+  text-decoration: none;
+}
+.pj-body p,
+.pj dl,
+.pj dd {
+  margin: 0;
+}
+.pj-place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -6px !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: #58585b;
+}
+.pj-place svg {
+  width: 15px;
+  height: 15px;
+  fill: #f4821d;
+}
+.pj dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  padding: 10px 0;
+  border-block: 1px solid #0000001a;
+}
+.pj dt {
+  font-size: 11px;
+  color: #77777a;
+}
+.pj dd {
+  font-size: 13px;
+  font-weight: 700;
+}
+.pj ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pj li {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #fff4e6;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pj-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+.pj-price {
+  font-size: 12px;
+  color: #58585b;
+}
+.pj-price b {
+  font-size: 21px;
+  color: #242427;
+}
+.pj-icons {
+  display: flex;
+  gap: 8px;
+}
+.pj-icons a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #f4821d66;
+}
+.pj-icons svg {
+  width: 16px;
+  height: 16px;
+  fill: #f4821d;
+}
+/* buttons are only as big as their text needs */
+.pj-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pj a.pj-btn {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid #242427;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.3s ease-in-out, color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+}
+.pj a.pj-btn:hover {
+  background: #242427;
+  color: #fff;
+}
+.pj a.pj-btn.solid {
+  border-color: #f4821d;
+  background: #f4821d;
+  color: #000;
+}
+.pj a.pj-btn.solid:hover {
+  border-color: #242427;
+  background: #242427;
+  color: #fff;
+}
+.pj small {
+  font-size: 10px;
+  color: #77777a;
+}
+.pj-empty {
+  text-align: center;
+  padding: 48px 20px;
+  font-weight: 600;
+}
+.pj .pj-empty a {
+  color: #b85a05;
+}
+.pj-foot {
+  text-align: center;
+}
+.pj-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 11px;
+  color: #77777a;
+}
+@media (max-width: 960px) {
+  .pj-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .pj {
+    padding: 48px 16px;
+  }
+  .pj-card {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .pj-tabs {
+    display: flex;
+    gap: 0;
+  }
+  .pj .pj-tabs button {
+    flex: 1 1 auto;
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+}
+.pj-time {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #242427;
+  color: #fff;
+  text-align: center;
+}
+.pj-time span {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.pj-time > b {
+  font-size: 13px;
+  color: #ffca06;
+}
+.pj-count {
+  display: flex;
+  justify-content: space-around;
+}
+.pj-count b {
+  font-size: 18px;
+  color: #ffca06;
+  font-variant-numeric: tabular-nums;
+}
+.pj-count i {
+  display: block;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* DRA style: three equal buttons in one row */
+.pj-row {
+  margin-top: 0;
+}
+.pj-row .pj-place {
+  margin: 0 !important;
+}
+.pj-acts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: auto;
+}
+.pj .pj-acts a.pj-btn {
+  display: grid;
+  place-items: center;
+  padding: 8px 4px;
+  text-align: center;
+  white-space: normal;
+  font-size: 10px;
+  line-height: 1.3;
+}
+/* Two-colour heading, same size as other sections */
+.pj .pj-head h2 { font-size: clamp(26px, 3vw, 44px); color: #242427; }
+.pj .pj-head h2 span { color: #F4821D; }
+/* ===== paste at the very BOTTOM of your projects CSS ===== */
+
+/* heading with gloss shine */
+.pj .pj-eyebrow{margin:0 0 12px;color:#F4821D;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.pj .pj-head h2{font-size:clamp(30px,3.8vw,52px);line-height:1.2;letter-spacing:-.02em;margin-bottom:12px}
+.pj .pj-head h2 .pj-shine{--c:#222;display:inline-block;padding-bottom:.08em;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(110deg,transparent 42%,#fffc 48%,#fff 50%,#fffc 52%,transparent 58%) no-repeat 100% 0/250% 100%,linear-gradient(var(--c),var(--c));
+  -webkit-background-clip:text;background-clip:text;animation:pj-shine 4s ease-in-out infinite}
+.pj .pj-head h2 .pj-shine.accent{--c:#F4821D;animation-delay:.3s}
+@keyframes pj-shine{0%{background-position:100% 0,0 0}55%,100%{background-position:0 0,0 0}}
+
+/* tabs with sliding pill */
+.pj .pj-tabs{position:relative;background:#f7f5f2}
+.pj .pj-tabs button{position:relative;z-index:1;transition:color .35s}
+.pj .pj-tabs button[aria-pressed="true"]{background:none;color:#222}
+.pj .pj-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:30px;background:linear-gradient(135deg,#F4821D,#FFCB04);
+  box-shadow:0 8px 18px -8px #F4821D;transition:transform .5s cubic-bezier(.6,0,.2,1),width .5s cubic-bezier(.6,0,.2,1)}
+
+/* orange glass status badge */
+.pj .pj-img span{z-index:2;left:12px;top:12px;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;
+  border:1px solid #ffffff80;background:linear-gradient(135deg,#f4821dcc,#f4821d80);color:#fff;text-shadow:0 1px 4px #0007;
+  box-shadow:inset 0 1px 0 #ffffff66,0 8px 20px -10px #000a;-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
+.pj .pj-img span::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pj-pulse 1.8s ease-out infinite}
+@keyframes pj-pulse{0%{box-shadow:0 0 0 0 #fffc}100%{box-shadow:0 0 0 8px #fff0}}
+
+/* cards */
+.pj .pj-card{border-radius:20px;animation:none;transition:transform .4s,box-shadow .4s,border-color .4s}
+.pj .pj-card.pj-wait{opacity:0}
+.pj .pj-card.pj-in{animation:pj-rise .8s cubic-bezier(.2,.7,.2,1) var(--d) backwards}
+@keyframes pj-rise{from{opacity:0;translate:0 50px;scale:.96}}
+.pj .pj-card:hover{transform:translateY(-8px);border-color:#F4821D66;box-shadow:0 30px 44px -24px #f4821d99}
+
+/* light sweep across the photo on hover */
+.pj .pj-img::after{content:"";position:absolute;z-index:1;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:skewX(-20deg)}
+.pj .pj-card:hover .pj-img::after{left:140%;transition:left .9s}
+
+.pj .pj-acts a.pj-btn{border-radius:30px}
+.pj .pj-acts a.pj-btn:hover{transform:translateY(-2px)}
+
+@media (max-width:600px){ .pj .pj-head h2{font-size:30px} }
+@media (prefers-reduced-motion:reduce){ .pj *,.pj *::before,.pj *::after{animation:none!important;transition:none!important} }
+/* ===== paste BELOW the projects-extra CSS you already added ===== */
+
+/* status tag back in its first position, in orange glass */
+#projects .pj-img span{left:0;top:14px;padding:6px 16px 6px 14px;border-radius:0 20px 20px 0;border-left:0}
+
+/* buttons: leaf shape, colour opens out from the centre */
+#projects .pj-acts{gap:8px}
+#projects .pj-acts a.pj-btn,#projects .pj-foot a.pj-btn{
+  --fill:linear-gradient(135deg,#F4821D,#FFCB04);--base:#242427;
+  position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;min-height:42px;
+  border:0;border-radius:16px 4px;color:#fff;
+  background:var(--fill) center/0% 100% no-repeat,var(--base);
+  transition:background-size .45s cubic-bezier(.6,0,.2,1),color .3s,border-radius .45s,transform .3s,box-shadow .3s}
+#projects .pj-acts a.pj-btn:hover,#projects .pj-foot a.pj-btn:hover,
+#projects .pj-acts a.pj-btn:focus-visible,#projects .pj-foot a.pj-btn:focus-visible{
+  background-size:101% 100%;color:#222;border-radius:4px 16px;transform:translateY(-3px);box-shadow:0 12px 20px -12px #F4821D}
+
+/* second button is the opposite: gradient first, dark on hover */
+#projects .pj-acts a.pj-btn:nth-child(2){--fill:linear-gradient(#242427,#242427);--base:linear-gradient(135deg,#F4821D,#FFCB04);color:#222}
+#projects .pj-acts a.pj-btn:nth-child(2):hover,#projects .pj-acts a.pj-btn:nth-child(2):focus-visible{color:#fff;box-shadow:0 12px 20px -12px #000}
+
+#projects .pj-foot a.pj-btn{display:inline-grid;padding:12px 30px}
+/* status tag: leaf shape on the right, matching the buttons */
+#projects .pj-img span{border-radius:0 4px 18px 0}
+/* leaf-shaped tabs */
+#projects .pj-tabs{border-radius:20px 6px}
+#projects .pj-tabs button,
+#projects .pj-pill{border-radius:16px 4px}

@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Plus+Jakarta+Sans:wght@500;700&display=swap");
+
+.ms {
+  padding: clamp(56px, 8vw, 96px) 20px;
+  background: #fff;
+  color: #1a1a1a;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.ms *,
+.ms *::before {
+  box-sizing: border-box;
+}
+.ms h2 {
+  margin: 0 0 48px;
+  font-family: inherit;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.ms-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+}
+.ms-row li {
+  padding: 44px 20px;
+}
+.ms-row li + li {
+  border-left: 1px solid #e6e6e6;
+}
+.ms-row strong {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ms-row strong b {
+  font-weight: inherit;
+}
+.ms-row em {
+  color: #f4821d;
+  font-style: normal;
+}
+.ms-row span {
+  display: block;
+  max-width: 200px;
+  margin: 16px auto 0;
+  color: #5c5c5c;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.ms-note {
+  margin: 20px 0 0;
+  color: #767676;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .ms-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ms-row li {
+    padding: 32px 12px;
+  }
+  .ms-row li:nth-child(3) {
+    border-left: 0;
+  }
+  .ms-row li:nth-child(n + 3) {
+    border-top: 1px solid #e6e6e6;
+  }
+}
