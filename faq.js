@@ -8,7 +8,19 @@ const Q=[
 ['What amenities are provided with Felixa plots?','Amenities differ from project to project. Ask us for the current list for the plot you are interested in.'],
 ['What after-sales services does Felixa provide?','Contact our team for the after-sales support that applies to your project.'],
 ['What sets Felixa apart from other builders?','More than 20 years of experience, over 100 projects delivered and about 20 million sq ft built.']];
-document.currentScript.insertAdjacentHTML('beforebegin',`<section class="fq" id="faq">
-<div class="fq-side"><h2>Questions <em>buyers ask</em></h2><p>Still unsure? We’re a call away.</p><a href="tel:+917200007879">Call +91 72000 07879</a></div>
-<div class="fq-list">${Q.map(([q,a],i)=>`<details name="faq"${i?'':' open'}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div></section>`);
+const script=document.currentScript;
+script.insertAdjacentHTML('beforebegin',`<section class="fq" id="faq">
+<div class="fq-side"><h2><span class="fq-shine">Questions</span> <span class="fq-shine fq-accent">buyers ask</span></h2>
+<p>Still unsure? We’re a call away.</p>
+<div class="fq-acts"><a class="fq-call" href="tel:+917200007879">Call +91 72000 07879</a><a href="https://wa.me/917200007879">WhatsApp us</a></div></div>
+<div class="fq-list">${Q.map(([q,a],i)=>`<details name="faq" style="--i:${i}"${i?'':' open'}><summary><b>${String(i+1).padStart(2,'0')}</b><span>${q}</span><i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div></section>`);
+
+const root=script.previousElementSibling;
+const items=[...root.querySelectorAll('details')];
+// one open at a time, also in older browsers
+items.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)items.forEach(o=>{if(o!==d)o.open=false})}));
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const list=root.querySelector('.fq-list');
+list.classList.add('wait');
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){list.classList.remove('wait');o.disconnect()}},{threshold:.1}).observe(list);
 })();
